@@ -263,6 +263,24 @@ tr:last-child td{border-bottom:none;}tr:hover td{background:#f6fdf9;}
   .bListSrch,#bSrch{width:100px !important;}
   .bc{padding:9px 10px;}
 }
+/* ══ v27: 정산 시트 ══ */
+#stl_histList{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;}
+.sv{flex:0 0 auto;min-width:130px;background:#fff;border:1px solid #ddd6fe;border-radius:9px;padding:7px 9px;cursor:pointer;}
+.sv.active{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.15);background:#f5f3ff;}
+.stl-table td.sn{white-space:nowrap;min-width:96px;}
+.stl-table td.sn select{width:auto;min-width:72px;max-width:none;}
+.stl-table input[type=checkbox]{width:16px;height:16px;}
+@media (max-width:640px){
+  #stlMod>div{width:100% !important;max-height:100vh !important;height:100vh;border-radius:0 !important;}
+  #stlBody{padding:10px !important;}
+  .stl-card{padding:10px;}
+  .stl-costrow>div{flex:1 1 28% !important;min-width:0 !important;}
+  .stl-costrow>div.cr-lbl{flex:0 0 56px !important;}
+  .stl-costrow>div.cr-place{flex:1 1 calc(100% - 110px) !important;}
+  .stl-input{font-size:14px;padding:7px 8px;}
+  .stl-table{font-size:11px;}
+  .stl-table th,.stl-table td{padding:4px 3px;}
+}
 input[type=number]{-moz-appearance:textfield;}
 input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
 </style>
@@ -283,7 +301,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
 
 <div class="top">
   <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
-    <span style="font-weight:800;font-size:15px;color:var(--pri);">🌿 팔레트 운영 대시보드</span>
+    <span style="font-weight:800;font-size:15px;color:var(--pri);">🌿 팔레트 운영 대시보드 <span style="font-size:11px;font-weight:600;color:var(--mt);">by sj</span></span>
     <span id="opTop" style="font-size:11px;color:var(--pri);font-weight:700;background:var(--pl);padding:3px 10px;border-radius:99px;"></span>
     <span id="si" style="font-size:10px;color:var(--mt);"></span>
     <div style="display:flex;align-items:center;gap:5px;">
@@ -683,13 +701,15 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
       </div>
       <button onclick="closeM('stlMod')" style="background:none;border:none;font-size:22px;cursor:pointer;color:#94a3b8;">✕</button>
     </div>
-    <div style="display:flex;flex:1;overflow:hidden;">
-      <div style="width:200px;flex-shrink:0;border-right:1px solid #ede9fe;padding:12px;overflow-y:auto;background:#faf5ff;">
-        <div style="font-size:11px;font-weight:700;color:#5b21b6;margin-bottom:8px;">📂 저장된 정산</div>
-        <button class="stl-btn stl-btn-primary" style="width:100%;margin-bottom:8px;justify-content:center;" onclick="stlNewSheet()">＋ 새 정산</button>
-        <div id="stl_histList"></div>
-      </div>
-      <div style="flex:1;overflow-y:auto;padding:14px;">
+    <div id="stlBody" style="flex:1;overflow-y:auto;padding:14px;">
+      <div>
+        <div class="stl-card" style="background:#faf5ff;border-color:#ede9fe;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div style="font-size:11px;font-weight:700;color:#5b21b6;">📂 저장된 정산</div>
+            <button class="stl-btn stl-btn-primary" onclick="stlNewSheet()">＋ 새 정산</button>
+          </div>
+          <div id="stl_histList"></div>
+        </div>
         <div class="stl-card">
           <div class="stl-row">
             <div style="flex:2;min-width:120px"><span class="stl-lbl">번개명</span><input class="stl-input" id="stl_bName" readonly/></div>
@@ -716,7 +736,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
             <div class="stl-tgl-row"><button class="stl-tgl on" id="stl_togMoim" onclick="stlTog('stl_togMoim')" aria-label="모임비"></button><span style="font-size:12px;">모임비 1,000원<span class="stl-tag">벙주제외</span></span></div>
             <div class="stl-tgl-row"><button class="stl-tgl on" id="stl_togBj" onclick="stlTog('stl_togBj')" aria-label="벙주비"></button><span style="font-size:12px;">벙주비 1,000원<span class="stl-tag">벙주제외</span></span></div>
             <div class="stl-tgl-row"><button class="stl-tgl" id="stl_togNoBj" onclick="stlTogNoBj()" aria-label="벙주비 미포함"></button><span style="font-size:12px;color:#94a3b8;">벙주비 미포함 선언</span></div>
-            <div class="stl-tgl-row"><button class="stl-tgl" id="stl_togHidePrepay" onclick="stlTogHidePrepay()" aria-label="선입금 숨기기"></button><span style="font-size:12px;color:#94a3b8;">🙈 선입금 칸 숨기기(캡처용)</span></div>
+            <div class="stl-tgl-row"><button class="stl-tgl on" id="stl_togHidePrepay" onclick="stlTogHidePrepay()" aria-label="선입금 숨기기"></button><span style="font-size:12px;color:#94a3b8;">🙈 선입금 칸 숨기기 <span style="font-size:10px;">(끄면 보임)</span></span></div>
           </div>
         </div>
         <div class="stl-card">
@@ -728,7 +748,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
           <div style="overflow-x:auto;"><table class="stl-table" id="stl_mainTable"><thead id="stl_mainHead"></thead><tbody id="stl_mainBody"></tbody><tfoot id="stl_mainFoot"></tfoot></table></div>
         </div>
         <div class="stl-card" id="stl_optSection">
-          <div class="stl-opt-lbl">🙈 캡처 시 숨김 — 차수별 상세 옵션 (논알콜 / 늦참 차감 / 면제)</div>
+          <div class="stl-opt-lbl">🙈 캡처 시 숨김 — 차수별 상세 옵션 (면제 / 논알콜 / 늦참 차감)</div>
           <div style="overflow-x:auto;"><table class="stl-table" id="stl_optTable"><thead id="stl_optHead"></thead><tbody id="stl_optBody"></tbody></table></div>
         </div>
         <div class="stl-card">
@@ -753,7 +773,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
 'use strict';
 
 /* ══ 비밀번호 ══ */
-const PW_VIEW='0505',PW_ADMIN='0510';
+const PW_VIEW='1215',PW_ADMIN='0510';
 let _isAdmin=false;
 
 function checkPw(){
@@ -1365,7 +1385,7 @@ function stlNewSheet(){
   document.getElementById('stl_togMoim').classList.add('on');
   document.getElementById('stl_togBj').classList.add('on');
   document.getElementById('stl_togNoBj').classList.remove('on');
-  document.getElementById('stl_togHidePrepay').classList.remove('on');stl.hidePrepay=false;
+  document.getElementById('stl_togHidePrepay').classList.add('on');stl.hidePrepay=true;
   document.getElementById('stl_acctInput').value='';
   stlUpdateAcctDisp();
   document.getElementById('stl_savedBadge').style.display='none';
@@ -1389,7 +1409,7 @@ function stlLoadSheet(sid){
   document.getElementById('stl_togMoim').classList.toggle('on',sheet.moimOn!==false);
   document.getElementById('stl_togBj').classList.toggle('on',sheet.bjOn!==false);
   document.getElementById('stl_togNoBj').classList.toggle('on',!!sheet.noBj);
-  document.getElementById('stl_togHidePrepay').classList.remove('on');stl.hidePrepay=false;
+  document.getElementById('stl_togHidePrepay').classList.add('on');stl.hidePrepay=true;
   stlUpdateAcctDisp();
   document.getElementById('stl_savedBadge').style.display='';
   stlRenderCosts();stlRenderAll();stlRenderHistList();
@@ -1498,12 +1518,12 @@ function stlRenderCosts(){
   const d=document.getElementById('stl_costItems');d.innerHTML='';
   stl.costs.forEach((c,i)=>{
     const div=document.createElement('div');
-    div.style.cssText='display:flex;gap:7px;align-items:flex-end;flex-wrap:wrap;border-bottom:0.5px solid #f1f5f9;padding-bottom:9px;margin-bottom:9px;';
-    div.innerHTML='<div style="flex:0 0 50px"><span class="stl-lbl">차수</span><input class="stl-input" value="'+esc(c.label)+'" oninput="stl.costs['+i+'].label=this.value;stlRenderAll()" style="text-align:center"/></div>'
-      +'<div style="flex:2;min-width:80px"><span class="stl-lbl">장소명</span><input class="stl-input" value="'+esc(c.place)+'" placeholder="장소" oninput="stl.costs['+i+'].place=this.value;stlRenderAll()"/></div>'
-      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">총액</span><input class="stl-input" type="number" value="'+(c.total||'')+'" placeholder="0" oninput="stl.costs['+i+'].total=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
-      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">주류금액</span><input class="stl-input" type="number" value="'+(c.liquor||'')+'" placeholder="0" oninput="stl.costs['+i+'].liquor=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
-      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">음료금액</span><input class="stl-input" type="number" value="'+(c.drink||'')+'" placeholder="0" oninput="stl.costs['+i+'].drink=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
+    div.className='stl-costrow';div.style.cssText='display:flex;gap:7px;align-items:flex-end;flex-wrap:wrap;border-bottom:0.5px solid #f1f5f9;padding-bottom:9px;margin-bottom:9px;';
+    div.innerHTML='<div class="cr-lbl" style="flex:0 0 50px"><span class="stl-lbl">차수</span><input class="stl-input" value="'+esc(c.label)+'" oninput="stl.costs['+i+'].label=this.value;stlRenderAll()" style="text-align:center"/></div>'
+      +'<div class="cr-place" style="flex:2;min-width:80px"><span class="stl-lbl">장소명</span><input class="stl-input" value="'+esc(c.place)+'" placeholder="장소" oninput="stl.costs['+i+'].place=this.value;stlRenderAll()"/></div>'
+      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">총액</span><input class="stl-input" type="number" inputmode="numeric" value="'+(c.total||'')+'" placeholder="0" oninput="stl.costs['+i+'].total=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
+      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">주류금액</span><input class="stl-input" type="number" inputmode="numeric" value="'+(c.liquor||'')+'" placeholder="0" oninput="stl.costs['+i+'].liquor=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
+      +'<div style="flex:1;min-width:72px"><span class="stl-lbl">음료금액</span><input class="stl-input" type="number" inputmode="numeric" value="'+(c.drink||'')+'" placeholder="0" oninput="stl.costs['+i+'].drink=+this.value||0;stl.manualTotal={};stlRenderAll()" style="text-align:right"/></div>'
       +'<button class="stl-btn stl-btn-danger" onclick="stlRemoveCost('+i+')" style="margin-bottom:1px;">🗑</button>';
     d.appendChild(div);
   });
@@ -1639,13 +1659,13 @@ function stlRenderMainTable(){
     const allNames=activeM().map(x=>x.name);
     const nameOpts=allNames.map(n=>'<option value="'+esc(n)+'"'+(m.name===n?' selected':'')+'>'+esc(n)+'</option>').join('');
     let cells='<td style="color:#94a3b8;">'+(mi+1)+'</td>';
-    cells+='<td class="sn"><select style="font-size:11px;padding:2px 4px;min-width:65px;border:1px solid #e2e8f0;border-radius:5px;" onchange="stl.members['+mi+'].name=this.value;stlRenderAll()">'+nameOpts+'</select>'+(isHost?'<span class="stl-badge-host">벙주</span>':'')+'</td>';
+    cells+='<td class="sn"><select style="font-size:11px;padding:2px 4px;border:1px solid #e2e8f0;border-radius:5px;" onchange="stl.members['+mi+'].name=this.value;stlRenderAll()">'+nameOpts+'</select>'+(isHost?'<span class="stl-badge-host">벙주</span>':'')+'</td>';
     stl.costs.forEach((c,ci)=>{const s=allShares[ci][mi];const sd=Math.floor(s);cells+='<td>'+(sd>0?sd.toLocaleString():'-')+'</td>';});
     cells+='<td style="color:#94a3b8;">'+(moim>0?moim.toLocaleString():'-')+'</td>';
     cells+='<td style="color:#94a3b8;">'+(bj>0?bj.toLocaleString():'-')+'</td>';
-    if(!stl.hidePrepay)cells+='<td><input type="text" inputmode="numeric" value="'+((m.prepay||0)>0?(m.prepay).toLocaleString():'')+'" placeholder="0" style="width:70px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 5px;text-align:right;" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="stl.members['+mi+'].prepay=+this.value.replace(/[^0-9]/g,\'\')||0;stl.manualTotal={};stlRenderAll()" onkeydown="if(event.key===\'Enter\')this.blur()"/></td>';
-    cells+='<td><input type="text" inputmode="numeric" class="stl-amt" value="'+total.toLocaleString()+'" style="width:75px;font-weight:700;color:#5b21b6;border:1px solid #ddd6fe;border-radius:5px;padding:3px 5px;text-align:right;background:#faf5ff;" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="stlEditTotal('+mi+',this.value)" onkeydown="if(event.key===\'Enter\')this.blur()"/></td>';
-    cells+='<td><input value="'+esc(m.note)+'" placeholder="비고" style="min-width:65px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 5px;" oninput="stl.members['+mi+'].note=this.value"/></td>';
+    if(!stl.hidePrepay)cells+='<td><input type="text" inputmode="numeric" value="'+((m.prepay||0)>0?(m.prepay).toLocaleString():'')+'" placeholder="0" style="width:58px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 4px;text-align:right;" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="stl.members['+mi+'].prepay=+this.value.replace(/[^0-9]/g,\'\')||0;stl.manualTotal={};stlRenderAll()" onkeydown="if(event.key===\'Enter\')this.blur()"/></td>';
+    cells+='<td><input type="text" inputmode="numeric" class="stl-amt" value="'+total.toLocaleString()+'" style="width:62px;font-weight:700;color:#5b21b6;border:1px solid #ddd6fe;border-radius:5px;padding:3px 4px;text-align:right;background:#faf5ff;" onfocus="this.value=this.value.replace(/,/g,\'\')" onblur="stlEditTotal('+mi+',this.value)" onkeydown="if(event.key===\'Enter\')this.blur()"/></td>';
+    cells+='<td><input value="'+esc(m.note)+'" placeholder="비고" style="width:56px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 5px;" oninput="stl.members['+mi+'].note=this.value"/></td>';
     cells+='<td><button class="stl-btn stl-btn-danger" onclick="stl.members.splice('+mi+',1);delete stl.opts['+mi+'];stl.manualTotal={};stlRenderAll()">✕</button></td>';
     tr.innerHTML=cells;body.appendChild(tr);
   });
@@ -1665,15 +1685,15 @@ function stlRenderOptTable(){
   const h1=document.createElement('tr');h1.innerHTML='<th>이름</th>';
   stl.costs.forEach(c=>h1.innerHTML+='<th colspan="3">'+esc(c.label)+(c.place?' '+esc(c.place):'')+'</th>');
   const h2=document.createElement('tr');h2.innerHTML='<th></th>';
-  stl.costs.forEach(()=>h2.innerHTML+='<th>논알콜</th><th>늦참차감(원)</th><th>면제</th>');
+  stl.costs.forEach(()=>h2.innerHTML+='<th>면제</th><th>논알콜</th><th>늦참차감(원)</th>');
   head.appendChild(h1);head.appendChild(h2);
   stl.members.forEach((m,mi)=>{
     const tr=document.createElement('tr');
     let cells='<td class="sn">'+esc(m.name)+'</td>';
     stl.costs.forEach((c,ci)=>{
-      cells+='<td><input type="checkbox" '+(stlGetOpt(mi,ci,'nalcohol')?'checked':'')+' onchange="stlSetOpt('+mi+','+ci+',\'nalcohol\',this.checked)"/></td>';
-      cells+='<td><input type="number" value="'+(stlGetLate(mi,ci)||'')+'" placeholder="0" style="width:65px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 5px;" onchange="stlSetLate('+mi+','+ci+',this.value)"/></td>';
       cells+='<td><input type="checkbox" '+(stlGetOpt(mi,ci,'exempt')?'checked':'')+' onchange="stlSetOpt('+mi+','+ci+',\'exempt\',this.checked)"/></td>';
+      cells+='<td><input type="checkbox" '+(stlGetOpt(mi,ci,'nalcohol')?'checked':'')+' onchange="stlSetOpt('+mi+','+ci+',\'nalcohol\',this.checked)"/></td>';
+      cells+='<td><input type="number" inputmode="numeric" value="'+(stlGetLate(mi,ci)||'')+'" placeholder="0" style="width:58px;font-size:11px;border:1px solid #e2e8f0;border-radius:5px;padding:3px 4px;" onchange="stlSetLate('+mi+','+ci+',this.value)"/></td>';
     });
     tr.innerHTML=cells;body.appendChild(tr);
   });
